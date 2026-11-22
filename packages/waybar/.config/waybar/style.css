@@ -1,7 +1,7 @@
 /* Waybar style for Hyprland -- dark, flat, matching the config's border colours. */
 
 * {
-    font-family: "Noto Sans", "Font Awesome 7 Free", "Font Awesome 7 Brands", "DejaVu Sans", sans-serif; 
+    font-family: "Noto Sans", "Font Awesome 7 Free", "Font Awesome 7 Brands", "DejaVu Sans", sans-serif;
     font-size: 16px;
     min-height: 0;
 }
@@ -12,6 +12,7 @@ window#waybar {
     border-bottom: 2px solid rgba(51, 204, 255, 0.6);
 }
 
+/* Order matters */
 #workspaces button {
     padding: 0 8px;
     color: #9a9a9a;
@@ -20,11 +21,19 @@ window#waybar {
     border-bottom: 2px solid transparent;
 }
 
+/* Will be shown on workspaces that are visible but not active. */
+#workspaces button.visible {
+    color: #e6e6e6;
+}
+
+/* Will be shown on the active workspace. */
 #workspaces button.active {
     color: #e6e6e6;
     border-bottom: 2px solid #33ccff;
 }
 
+
+/* Will be shown on non-active urgent workspaces. */
 #workspaces button.urgent {
     color: #ff6b6b;
 }
@@ -73,10 +82,10 @@ window#waybar {
     color: #ff6b6b;
 }
 
-#tray > .passive {
+#tray>.passive {
     -gtk-icon-effect: dim;
 }
 
-#tray > .needs-attention {
+#tray>.needs-attention {
     -gtk-icon-effect: highlight;
 }
