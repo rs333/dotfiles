@@ -1,0 +1,10 @@
+[opener]
+play = [
+  { run = 'mpv --no-video %s', block = true, desc = "Play audio with mpv"},
+]
+
+[open]
+prepend_rules = [
+  { mime = "audio/*", use = [ "play", "reveal" ] },
+]
+
