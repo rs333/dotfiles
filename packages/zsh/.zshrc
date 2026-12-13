@@ -4,6 +4,7 @@ export EDITOR=nvim
 export VISUAL=nvim
 export MANPAGER='less -X'
 alias less='less -X'
+export LESS="-j5 $LESS"
 # --- Vi mode -----------------------------------------------------------------
 # bindkey -v must come BEFORE any custom bindkey calls: it replaces the main
 # keymap, discarding anything bound earlier.
@@ -82,27 +83,28 @@ zstyle ':completion:*' verbose true
 zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
 zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
 
+NORMAL=$'\e[0m\e[38;2;170;170;170m'
 
 # Begin blinking text mode (Not actually blinking)
 export LESS_TERMCAP_mb=$'\e[4;1;36m'
 
 # Begin bold text mode
-export LESS_TERMCAP_md=$'\e[1;36m'
+export LESS_TERMCAP_md=$'\e[38;2;100;154;242m'
 
 # End all special formatting
-export LESS_TERMCAP_me=$'\e[0m'
+export LESS_TERMCAP_me=${NORMAL}
 
 # End standout mode
-export LESS_TERMCAP_se=$'\e[0m'
+export LESS_TERMCAP_se=$NORMAL
 
 # Begin standout mode
-export LESS_TERMCAP_so=$'\e[1;33;44m'
+export LESS_TERMCAP_so=$'\e[48;2;181;166;124m\e[38;2;0;0;0m'
 
 # End underline mode
-export LESS_TERMCAP_ue=$'\e[0m'
+export LESS_TERMCAP_ue=$NORMAL
 
 # Begin underline mode
-export LESS_TERMCAP_us=$'\e[4;1;32m'
+export LESS_TERMCAP_us=$'\e[4;1;32m\e[38;2;181;166;124m'
 
 # Begin reverse-video mode
 export LESS_TERMCAP_mr=$'\e[7m'
