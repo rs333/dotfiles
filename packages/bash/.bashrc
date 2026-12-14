@@ -28,28 +28,28 @@ PS1='[\u@\h \W]\$ '
 # explained - https://youtu.be/D0sG2fj0G4Y
 # borrowed heavily from https://grml.org
 
+NORMAL=$'\e[0m\e[38;2;170;170;170m'
+
 # Begin blinking text mode (Not actually blinking)
 export LESS_TERMCAP_mb=$'\e[4;1;36m'
 
 # Begin bold text mode
-export LESS_TERMCAP_md=$'\e[1;36m'
+export LESS_TERMCAP_md=$'\e[38;2;100;154;242m'
 
-# End all special formatting started by mb/md/etc.
-export LESS_TERMCAP_me=$'\e[0m'
+# End all special formatting
+export LESS_TERMCAP_me=${NORMAL}
 
 # End standout mode
-export LESS_TERMCAP_se=$'\e[0m'
+export LESS_TERMCAP_se=$NORMAL
 
 # Begin standout mode
-# search results - bold, yellow foreground, blue background.
-export LESS_TERMCAP_so=$'\e[1;33;44m'
+export LESS_TERMCAP_so=$'\e[48;2;181;166;124m\e[38;2;0;0;0m'
 
 # End underline mode
-export LESS_TERMCAP_ue=$'\e[0m'
+export LESS_TERMCAP_ue=$NORMAL
 
 # Begin underline mode
-# underline and bold green
-export LESS_TERMCAP_us=$'\e[4;1;32m'
+export LESS_TERMCAP_us=$'\e[4;1;32m\e[38;2;181;166;124m'
 
 # Begin reverse-video mode
 export LESS_TERMCAP_mr=$'\e[7m'
@@ -58,22 +58,19 @@ export LESS_TERMCAP_mr=$'\e[7m'
 export LESS_TERMCAP_mh=$'\e[2m'
 
 # Begin subscript mode
-# (probably isn't supported)
 export LESS_TERMCAP_ZN=$'\e[74m'
 
 # End subscript mode
-# (probably isn't supported)
 export LESS_TERMCAP_ZV=$'\e[75m'
 
 # Begin superscript mode
-# (probably isn't supported)
 export LESS_TERMCAP_ZO=$'\e[73m'
 
 # End superscript mode
-# (probably isn't supported)
 export LESS_TERMCAP_ZW=$'\e[75m'
 
 # Finally wire up `man` to use `less`
 # this is usually the default but let's just be sure
 export MANPAGER='less -X'
 alias less='less -X'
+export LESS="-j5 $LESS"
